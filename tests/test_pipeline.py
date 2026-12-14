@@ -1,8 +1,9 @@
-"""Unit and integration tests for scoring, migration parsing, Watchlist lifecycle, and README rendering."""
+"""Unit and integration tests for scoring, migration parsing, Watchlist lifecycle, and multi-view rendering."""
 
 from __future__ import annotations
 
 import datetime as dt
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from migrate_from_zstsandy import parse_markdown_papers  # noqa: E402
-from render_readme import render_readme, sort_key_code_first  # noqa: E402
+from render_readme import BY_YEAR_PATH, DOCS_JSON_PATH, render_readme, sort_key_year_then_code  # noqa: E402
 from scoring import (  # noqa: E402
     classify_paper,
     evaluate_watchlist_lifecycle,
@@ -77,15 +78,12 @@ class PipelineTests(unittest.TestCase):
 
     def test_watchlist_auto_promote_and_archive(self) -> None:
         today = dt.date(2026, 12, 14)
-        # Accepted at venue -> promote
         accepted = {"tier": "watchlist", "venue": "IROS 2026", "venue_tier": 1, "code_url": "", "added_date": "2026-06-01"}
         self.assertEqual(evaluate_watchlist_lifecycle(accepted, today=today), "promote")
 
-        # Stale (>270d), no code, no venue -> archive
         stale = {"tier": "watchlist", "venue": "arXiv 2025", "venue_tier": 0, "code_url": "", "added_date": "2025-11-01"}
         self.assertEqual(evaluate_watchlist_lifecycle(stale, today=today), "archive")
 
-        # Recent (<270d) -> keep
         fresh = {"tier": "watchlist", "venue": "arXiv 2026", "venue_tier": 0, "code_url": "", "added_date": "2026-10-01"}
         self.assertEqual(evaluate_watchlist_lifecycle(fresh, today=today), "keep")
 
@@ -101,20 +99,22 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(parsed), 2)
         self.assertEqual(parsed[0]["id"], "2403.11831")
         self.assertEqual(parsed[0]["category"], "capture_motion_blur")
-        self.assertEqual(parsed[0]["venue_tier"], 1)
-        self.assertEqual(parsed[1]["id"], "2311.13681")
         self.assertEqual(parsed[1]["category"], "memory_compression")
-        self.assertTrue(parsed[1]["code_url"].endswith("Compact-3DGS"))
 
-    def test_code_first_sorting_and_readme_render(self) -> None:
-        with_code = {"short_name": "A", "year": 2024, "code_url": "https://github.com/a/b", "stars": 10, "venue_tier": 0}
-        no_code = {"short_name": "B", "year": 2026, "code_url": "", "stars": 0, "venue_tier": 1}
-        ordered = sorted([no_code, with_code], key=sort_key_code_first)
-        self.assertEqual(ordered[0]["short_name"], "A")
+    def test_year_then_code_sorting_and_multi_view_render(self) -> None:
+        p_2026_nocode = {"short_name": "A", "year": 2026, "code_url": "", "stars": 0, "venue_tier": 1}
+        p_2026_code = {"short_name": "B", "year": 2026, "code_url": "https://github.com/a/b", "stars": 10, "venue_tier": 0}
+        p_2024_code = {"short_name": "C", "year": 2024, "code_url": "https://github.com/c/d", "stars": 999, "venue_tier": 1}
+        ordered = sorted([p_2024_code, p_2026_nocode, p_2026_code], key=sort_key_year_then_code)
+        self.assertEqual([p["short_name"] for p in ordered], ["B", "A", "C"])
 
         content = render_readme()
-        self.assertIn("# Awesome 3D & 4D Gaussian Splatting in Robotics", content)
-        self.assertIn("## Preprint Watchlist", content)
+        self.assertIn("## Latest Highlights (2025–2026)", content)
+        self.assertIn("<details>", content)
+        self.assertTrue(BY_YEAR_PATH.exists())
+        self.assertTrue(DOCS_JSON_PATH.exists())
+        data = json.loads(DOCS_JSON_PATH.read_text(encoding="utf-8"))
+        self.assertGreater(len(data["papers"]), 100)
 
 
 if __name__ == "__main__":

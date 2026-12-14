@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome 3D & 4D Gaussian Splatting in Robotics — Interactive Catalog</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --border: #263244;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --green: #34d399;
+        --green-soft: #064e3b;
+        --amber: #fbbf24;
+        --amber-soft: #451a03;
+        --purple: #a78bfa;
+        --purple-soft: #2e1065;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { margin-bottom: 24px; }
+    .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+    h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; }
+    .repo-link {
+      font-size: 0.88rem; color: var(--accent); text-decoration: none; font-weight: 500;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    }
+    .repo-link:hover { border-color: var(--accent); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .controls {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
+      position: sticky; top: 10px; z-index: 10; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    input[type="search"], select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; outline: none;
+    }
+    input[type="search"] { flex: 1 1 280px; }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    select { flex: 0 1 240px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.12s ease; font-weight: 500;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill.code-toggle.active { background: var(--green); border-color: var(--green); }
+    .divider { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.76rem; }
+    .badge {
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+      background: var(--surface-2); color: var(--muted);
+    }
+    .badge-year { background: var(--purple-soft); color: var(--purple); }
+    .badge-venue { background: var(--accent-soft); color: var(--accent); }
+    .badge-watchlist { background: var(--amber-soft); color: var(--amber); }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 650; line-height: 1.35; }
+    .card-cat { font-size: 0.8rem; color: var(--muted); }
+    .card-summary { margin: 0; font-size: 0.85rem; color: var(--muted); flex-grow: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 0.72rem; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-2); color: var(--muted); font-family: ui-monospace, monospace;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .btn {
+      text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-code { background: var(--green-soft); color: var(--green); border-color: transparent; }
+    .btn-code:hover { border-color: var(--green); color: var(--green); }
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-row">
+        <h1>Awesome 3D &amp; 4D Gaussian Splatting in Robotics</h1>
+        <a class="repo-link" href="https://github.com/sameerakarur-web/innovation_in_3dgs">View on GitHub ↗</a>
+      </div>
+      <p class="subtitle">
+        Live searchable catalog auto-synced from <code>data/papers.yaml</code> · Last updated <span id="last-updated">—</span>
+      </p>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card"><div class="stat-num" id="stat-shown">0</div><div class="stat-label">Matching Papers</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-code">0</div><div class="stat-label">With Public Code</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-recent">0</div><div class="stat-label">2025–2026 Papers</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-watchlist">0</div><div class="stat-label">Preprint Watchlist</div></div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search titles, methods, sensors (e.g. SLAM, VLA, motion blur, LiDAR, Franka)..." />
+        <select id="category-select"><option value="all">All Categories</option></select>
+        <select id="tier-select">
+          <option value="all">All Tiers (Core + Watchlist)</option>
+          <option value="core">Core List Only</option>
+          <option value="watchlist">Preprint Watchlist Only</option>
+        </select>
+      </div>
+      <div class="pill-row" id="year-pills">
+        <button class="pill active" data-year="all">All Years</button>
+        <button class="pill" data-year="2026">2026</button>
+        <button class="pill" data-year="2025">2025</button>
+        <button class="pill" data-year="2024">2024</button>
+        <button class="pill" data-year="2023">2023</button>
+        <span class="divider"></span>
+        <button class="pill code-toggle" id="code-only-btn">🛠️ Public Code Only</button>
+      </div>
+    </section>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <script>
+    const state = { papers: [], query: "", category: "all", tier: "all", year: "all", codeOnly: false };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function render() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.papers.filter(p => {
+        if (state.year !== "all" && String(p.year) !== state.year) return false;
+        if (state.category !== "all" && p.category !== state.category) return false;
+        if (state.tier !== "all" && p.tier !== state.tier) return false;
+        if (state.codeOnly && !p.code_url) return false;
+        if (q) {
+          const hay = `${p.short_name} ${p.title} ${p.venue} ${p.category_title} ${p.summary} ${(p.tags || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("stat-shown").textContent = filtered.length;
+      document.getElementById("stat-code").textContent = filtered.filter(p => p.code_url).length;
+      document.getElementById("stat-recent").textContent = filtered.filter(p => p.year >= 2025).length;
+      document.getElementById("stat-watchlist").textContent = filtered.filter(p => p.tier === "watchlist").length;
+
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No papers match your current filters. Try clearing the search or toggling off Code Only.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const starStr = p.stars > 0 ? ` ★${p.stars}` : "";
+        const codeBtn = p.code_url ? `<a class="btn btn-code" href="${esc(p.code_url)}" target="_blank" rel="noopener">🛠️ Code${starStr}</a>` : "";
+        const paperBtn = p.paper_url ? `<a class="btn" href="${esc(p.paper_url)}" target="_blank" rel="noopener">📄 Paper</a>` : "";
+        const projBtn = p.project_url ? `<a class="btn" href="${esc(p.project_url)}" target="_blank" rel="noopener">🌐 Project</a>` : "";
+        const wlBadge = p.tier === "watchlist" ? `<span class="badge badge-watchlist">Watchlist</span>` : "";
+        const tagsHtml = (p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+        const summaryHtml = p.summary ? `<p class="card-summary">${esc(p.summary)}</p>` : "";
+        const heading = p.short_name && !p.title.toLowerCase().includes(p.short_name.toLowerCase())
+          ? `${esc(p.short_name)} — ${esc(p.title)}`
+          : esc(p.title);
+
+        return `
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-year">${esc(p.year || "—")}</span>
+              <span class="badge badge-venue">${esc(p.venue || "arXiv")}</span>
+              ${wlBadge}
+            </div>
+            <h2 class="card-title">${heading}</h2>
+            <div class="card-cat">${esc(p.category_title)}</div>
+            ${summaryHtml}
+            ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ""}
+            <div class="card-actions">${codeBtn}${paperBtn}${projBtn}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      const resp = await fetch("./papers.json");
+      const data = await resp.json();
+      state.papers = data.papers || [];
+      document.getElementById("last-updated").textContent = data.last_updated || "—";
+
+      const select = document.getElementById("category-select");
+      (data.pillars || []).forEach(pil => {
+        const group = document.createElement("optgroup");
+        group.label = pil.title;
+        (pil.categories || []).forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.title;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
+      });
+
+      document.getElementById("search").addEventListener("input", e => { state.query = e.target.value; render(); });
+      select.addEventListener("change", e => { state.category = e.target.value; render(); });
+      document.getElementById("tier-select").addEventListener("change", e => { state.tier = e.target.value; render(); });
+      document.getElementById("code-only-btn").addEventListener("click", e => {
+        state.codeOnly = !state.codeOnly;
+        e.currentTarget.classList.toggle("active", state.codeOnly);
+        render();
+      });
+      document.querySelectorAll("#year-pills [data-year]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#year-pills [data-year]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.year = btn.dataset.year;
+          render();
+        });
+      });
+
+      render();
+    }
+
+    init().catch(err => {
+      document.getElementById("grid").innerHTML = `<div class="empty">Failed to load papers.json (${esc(err.message)}).</div>`;
+    });
+  </script>
+</body>
+</html>

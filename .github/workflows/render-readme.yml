@@ -26,15 +26,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Render README.md
+      - name: Render README.md, BY_YEAR.md, and docs/papers.json
         run: python3 scripts/render_readme.py
 
-      - name: Commit updated README if changed
+      - name: Commit generated files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet README.md; then
-            git add README.md
-            git commit -m "docs: regenerate README.md from data/papers.yaml"
+          if ! git diff --quiet README.md BY_YEAR.md docs/papers.json; then
+            git add README.md BY_YEAR.md docs/papers.json
+            git commit -m "docs: regenerate README.md, BY_YEAR.md, and web catalog data"
             git push
           fi
