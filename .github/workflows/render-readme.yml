@@ -1,0 +1,40 @@
+name: Auto-Render README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/papers.yaml'
+      - 'data/taxonomy.yaml'
+      - 'scripts/render_readme.py'
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Render README.md
+        run: python3 scripts/render_readme.py
+
+      - name: Commit updated README if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "docs: regenerate README.md from data/papers.yaml"
+            git push
+          fi

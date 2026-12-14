@@ -1,0 +1,130 @@
+# Single source of truth for repository taxonomy, keyword classification rules,
+# and migration mappings from zstsandy/Awesome-3D-Gaussian-Splatting-in-Robotics.
+
+pillars:
+  - id: applications
+    title: "Application of 3DGS / 4DGS in Robotics"
+    description: "End-to-end robotic perception, mapping, interaction, simulation, and embodied policy learning powered by Gaussian Splatting."
+    categories:
+      - id: static_reconstruction
+        title: "Static Scene Reconstruction"
+        description: "Dense photometric and geometric 3DGS reconstruction of static robotic environments."
+        keywords: ["static reconstruction", "scene reconstruction", "dense mapping", "indoor reconstruction", "outdoor reconstruction", "3d reconstruction"]
+      - id: dynamic_reconstruction_4dgs
+        title: "Dynamic Reconstruction & 4DGS"
+        description: "Time-varying 4D Gaussian Splatting and dynamic scene modeling for non-static environments."
+        keywords: ["4dgs", "4d gaussian", "dynamic scene", "dynamic reconstruction", "deformable scene", "spatio-temporal", "temporal gaussian"]
+      - id: visual_slam
+        title: "Visual & 4DGS SLAM"
+        description: "Monocular, stereo, RGB-D, and dynamic 4D Gaussian Splatting SLAM."
+        keywords: ["visual slam", "rgb-d slam", "monocular slam", "gaussian slam", "gs-slam", "splatam", "4dgs slam", "4d gaussian splatting slam", "camera tracking", "odometry"]
+      - id: semantic_slam
+        title: "Semantic & Open-Vocabulary SLAM"
+        description: "Dense SLAM embedding language, semantic, or instance features directly into 3D Gaussians."
+        keywords: ["semantic slam", "open-vocabulary slam", "language-embedded slam", "semgauss", "instance slam", "sni-slam"]
+      - id: multisensor_slam
+        title: "Multi-Sensor Fusion SLAM"
+        description: "LiDAR, IMU, radar, or event-camera fused Gaussian Splatting SLAM and odometry."
+        keywords: ["lidar", "multi-sensor", "imu", "loam", "splat-loam", "lidar-inertial", "visual-inertial", "event slam", "radar"]
+      - id: scene_segmentation_graphs
+        title: "Scene Segmentation, Editing & Scene Graphs"
+        description: "3D instance/semantic segmentation, language fields, scene editing, and Gaussian scene graphs."
+        keywords: ["segmentation", "scene graph", "scene editing", "open-vocabulary", "language field", "instancegaussian", "gaussian grouping", "feature splatting", "3d perception"]
+      - id: manipulation
+        title: "Robotic Manipulation & Grasping"
+        description: "Grasp synthesis, dexterous manipulation, object pose tracking, and trajectory generation with 3DGS."
+        keywords: ["manipulation", "grasping", "grasp", "dexterous", "pick-and-place", "end-effector", "in-hand", "object pose", "reorientation", "viserdex", "manisplat"]
+      - id: navigation
+        title: "Navigation, Planning & Active Exploration"
+        description: "Collision-free path planning, localization, active view selection, and autonomous exploration in 3DGS maps."
+        keywords: ["navigation", "path planning", "motion planning", "active exploration", "next-best-view", "active view", "splat-nav", "splatnav", "localization", "obstacle avoidance", "uav", "drone"]
+      - id: real2sim_physics
+        title: "Real-to-Sim-to-Real, Physics & Digital Twins"
+        description: "Interactive digital twins, collision-ready geometry, soft-body/deformable dynamics, and closed-loop simulators."
+        keywords: ["real-to-sim", "real2sim", "sim-to-real", "sim2real", "digital twin", "physics", "soft-body", "deformable", "collision", "simulator", "robogsim", "splatsim", "re3sim", "risc-3d", "gsworld", "mpm", "material point"]
+      - id: vla_world_models
+        title: "VLA, Embodied Policies & World Models"
+        description: "Vision-Language-Action adaptation, imitation/RL policy learning, and 3DGS world models."
+        keywords: ["vla", "vision-language-action", "world model", "embodied", "policy learning", "policy evaluation", "imitation learning", "reinforcement learning", "behavior cloning", "precisionreach"]
+
+  - id: core_advances
+    title: "Core Advances & Capture Conditions (3DGS / 4DGS)"
+    description: "Foundational improvements to 3DGS/4DGS capture resilience, geometry, initialization, memory, and real-time deployment."
+    categories:
+      - id: capture_motion_blur
+        title: "Motion Blur, Rolling Shutter & Low-Light Capture"
+        description: "Handling camera motion blur, defocus, rolling shutter distortion, and illumination inconsistencies."
+        keywords: ["motion blur", "deblur", "rolling shutter", "defocus", "low-light", "hdr", "illumination", "exposure", "bad-gaussians"]
+      - id: capture_sensors
+        title: "Event Cameras, Fisheye & Specialized Optics"
+        description: "Non-pinhole camera models (fisheye, omnidirectional, 360) and neuromorphic/event-based capture."
+        keywords: ["event camera", "event-based", "neuromorphic", "fisheye", "omnidirectional", "360", "wide-angle", "thermal", "underwater", "sonar", "lens distortion"]
+      - id: pose_free_feedforward
+        title: "Pose-Free, SfM-Free & Feed-Forward 3DGS"
+        description: "Eliminating slow COLMAP/SfM bottlenecks via direct pose optimization or foundation-model geometric priors."
+        keywords: ["pose-free", "sfm-free", "colmap-free", "feed-forward", "generalizable", "mast3r", "dust3r", "unposed", "on-the-fly", "online reconstruction"]
+      - id: sparse_view
+        title: "Sparse-View & Few-Shot 3DGS"
+        description: "High-fidelity reconstruction from limited viewpoints using depth, diffusion, or geometric regularization."
+        keywords: ["sparse-view", "sparse view", "few-shot", "few shot", "single-view", "limited views", "fsgs", "dngaussian"]
+      - id: surface_geometry
+        title: "Geometric & Surface Accuracy"
+        description: "2DGS, SDF-coupled Gaussians, normal consistency, and mesh extraction for accurate robotic collision geometry."
+        keywords: ["surface reconstruction", "2dgs", "2d gaussian", "mesh extraction", "sdf", "signed distance", "normal consistency", "geometric consistency", "sugar", "gof", "gs-sdf"]
+      - id: memory_compression
+        title: "Memory Efficiency & Compression"
+        description: "Pruning, vector quantization, anchor-based structures, and compact representations for storage/VRAM limits."
+        keywords: ["memory efficiency", "compression", "compact", "pruning", "vector quantization", "scaffold-gs", "lightgaussian", "storage", "vram", "quantization"]
+      - id: large_scale_realtime
+        title: "Large-Scale, Real-Time & Edge Deployment"
+        description: "City-scale partitioning, Level-of-Detail (LoD), fast rasterization, and embedded/onboard optimization."
+        keywords: ["large-scale", "large scale", "city-scale", "urban", "level-of-detail", "lod", "real-time", "embedded", "edge", "jetson", "mobile", "faster", "acceleration", "cuda"]
+
+  - id: ecosystem
+    title: "Ecosystem: Tooling, Simulators & Benchmarks"
+    description: "Open-source libraries, ROS/ROS 2 packages, benchmarks, datasets, and surveys."
+    categories:
+      - id: tooling_benchmarks
+        title: "Libraries, ROS Packages, Benchmarks & Surveys"
+        description: "Core rasterizers (gsplat), ROS integrations, evaluation suites, and comprehensive surveys."
+        keywords: ["survey", "benchmark", "dataset", "ros", "ros2", "gsplat", "library", "toolkit", "framework", "evaluation suite"]
+
+# Mapping from original zstsandy/Awesome-3D-Gaussian-Splatting-in-Robotics headings -> new category IDs
+zstsandy_section_map:
+  "static reconstruction": "static_reconstruction"
+  "dynamic reconstruction": "dynamic_reconstruction_4dgs"
+  "scene segmentation": "scene_segmentation_graphs"
+  "scene editing": "scene_segmentation_graphs"
+  "visual slam": "visual_slam"
+  "semantic slam": "semantic_slam"
+  "multi-sensor fusion slam": "multisensor_slam"
+  "manipulation": "manipulation"
+  "navigation": "navigation"
+  "localization": "navigation"
+  "path planning": "navigation"
+  "motion-blurred": "capture_motion_blur"
+  "motion blurred": "capture_motion_blur"
+  "large-scale": "large_scale_realtime"
+  "large scale": "large_scale_realtime"
+  "memery efficiency": "memory_compression"
+  "memory efficiency": "memory_compression"
+  "data efficiency": "sparse_view"
+  "few-shot": "sparse_view"
+  "sparse-view": "sparse_view"
+  "survey": "tooling_benchmarks"
+  "datasets": "tooling_benchmarks"
+
+# Secondary tags automatically applied based on title/abstract keywords
+tag_rules:
+  4DGS: ["4dgs", "4d gaussian", "dynamic gaussian"]
+  Real-Robot: ["real-world robot", "real robot", "franka", "ur5", "hardware deployment", "physical robot"]
+  Sim-to-Real: ["sim-to-real", "sim2real", "real-to-sim", "real2sim", "digital twin"]
+  ROS: ["ros ", "ros2", "ros 2", "moveit"]
+  VLA: ["vla", "vision-language-action", "openvla"]
+  Event-Camera: ["event camera", "event-based", "neuromorphic"]
+  Fisheye: ["fisheye", "wide-angle", "omnidirectional"]
+  LiDAR: ["lidar", "loam"]
+  Pose-Free: ["pose-free", "sfm-free", "colmap-free", "mast3r", "dust3r"]
+  Compression: ["pruning", "quantization", "compression", "compact"]
+  Deformable: ["deformable", "soft-body", "cloth", "rope"]
+  Surface-Mesh: ["2dgs", "sdf", "mesh", "collision geometry"]

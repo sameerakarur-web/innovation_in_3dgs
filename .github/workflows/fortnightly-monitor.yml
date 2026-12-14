@@ -1,0 +1,64 @@
+name: Fortnightly 3DGS Robotics Monitor
+
+on:
+  schedule:
+    # Runs at 08:00 UTC on the 1st and 15th of every month (fortnightly)
+    - cron: '0 8 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: 'Optional YYYY-MM-DD start date for a backfill sweep (leave blank for standard 16-day run)'
+        required: false
+        default: ''
+      max_results:
+        description: 'Max arXiv results per query'
+        required: false
+        default: '100'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 100% Free Rule-Based Monitor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.backfill_from }}" ]; then
+            python3 scripts/monitor.py \
+              --backfill-from "${{ github.event.inputs.backfill_from }}" \
+              --max-results "${{ github.event.inputs.max_results || '250' }}" \
+              --refresh-watchlist
+          else
+            python3 scripts/monitor.py --days 16 --refresh-watchlist
+          fi
+
+      - name: Regenerate README.md
+        run: python3 scripts/render_readme.py
+
+      - name: Open Review Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(monitor): fortnightly 3DGS/4DGS robotics paper update'
+          branch: 'automated/fortnightly-monitor'
+          delete-branch: true
+          title: 'Fortnightly 3DGS/4DGS Robotics Research Update'
+          body-path: pr_summary.md
+          labels: |
+            automated
+            research-digest
