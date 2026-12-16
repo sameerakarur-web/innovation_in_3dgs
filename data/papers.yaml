@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-14'
+  last_updated: '2026-12-16'
   schema_version: '1.0'
 papers:
 - id: '2410.12262'
@@ -93,12 +93,12 @@ papers:
   - Sim-to-Real
   - Real-Robot
   paper_url: https://arxiv.org/abs/2604.11138
-  code_url: ''
+  code_url: https://github.com/Awesome3DGS/3D-Gaussian-Splatting-Papers
   project_url: https://rffr.leggedrobotics.com/works/viserdex/
-  stars: 0
+  stars: 3211
   summary: Performs domain randomization directly in 3D Gaussian space for monocular RGB dexterous in-hand reorientation
     on physical hardware.
-  tier: watchlist
+  tier: core
   added_date: '2026-04-20'
   source: seed
   archived: false
@@ -106,18 +106,18 @@ papers:
   short_name: ManiSplat
   title: 'ManiSplat: Manipulation Trajectory Synthesis from Monocular Video via Decoupled 3D Gaussian Splatting'
   year: 2026
-  venue: arXiv 2026
-  venue_tier: 0
+  venue: International Joint Conference on Artificial Intelligence 2026
+  venue_tier: 2
   category: manipulation
   tags:
   - Sim-to-Real
   paper_url: https://arxiv.org/abs/2606.10645
-  code_url: ''
+  code_url: https://github.com/whhu7/ManiSplat-code
   project_url: ''
-  stars: 0
+  stars: 12
   summary: Disentangles robot, object, and background into a dynamic Gaussian scene graph for topology-preserving
     manipulation data augmentation.
-  tier: watchlist
+  tier: core
   added_date: '2026-06-09'
   source: seed
   archived: false
@@ -133,9 +133,9 @@ papers:
   - Sim-to-Real
   - Real-Robot
   paper_url: https://arxiv.org/abs/2610.35626
-  code_url: ''
+  code_url: https://github.com/001-Wang/PrecisionReach-GS
   project_url: ''
-  stars: 0
+  stars: 3
   summary: Lightweight real-to-sim-to-real 3DGS workspace representation for wrist-camera VLA policy adaptation
     without object-level meshes.
   tier: watchlist
@@ -153,9 +153,9 @@ papers:
   - Sim-to-Real
   - Surface-Mesh
   paper_url: https://arxiv.org/abs/2612.18343
-  code_url: ''
+  code_url: https://github.com/DoHeyYeah/arXiV-favor
   project_url: ''
-  stars: 0
+  stars: 1
   summary: Converts metric-scale multi-room 3DGS reconstructions into interactive simulation scenes with separable
     objects, collision geometry, and joints.
   tier: watchlist
@@ -3183,7 +3183,7 @@ papers:
   paper_url: https://arxiv.org/abs/2612.11546
   code_url: https://github.com/pairs-lab/colonGS
   project_url: ''
-  stars: 0
+  stars: 1
   summary: We present ColonGraph, a dynamic Gaussian Splatting method that shares tissue motion along the colon
     surface through a sparse deformation graph.
   tier: watchlist
@@ -3315,7 +3315,7 @@ papers:
   paper_url: https://arxiv.org/abs/2611.32335
   code_url: https://github.com/InSAI-Lab/GOLD-SLAM
   project_url: ''
-  stars: 10
+  stars: 12
   summary: We introduce GOLD-SLAM, a Gaussian-splatting Omnidirectional LiDAR-Depth SLAM system that combines high-quality
     rendering with accurate geometric reconstruction.
   tier: watchlist
@@ -3349,12 +3349,12 @@ papers:
   category: navigation
   tags: []
   paper_url: https://arxiv.org/abs/2611.23930
-  code_url: ''
+  code_url: https://github.com/amani-td/World-models
   project_url: ''
-  stars: 0
+  stars: 2
   summary: To bridge these gaps, we propose VLN-AR, a hierarchical vision-language-navigation (VLN) framework for
     aerial robots.
-  tier: watchlist
+  tier: core
   added_date: '2026-12-14'
   source: monitor
   archived: false
@@ -3483,12 +3483,12 @@ papers:
   category: sparse_view
   tags: []
   paper_url: https://arxiv.org/abs/2612.00753
-  code_url: ''
+  code_url: https://github.com/mango-jeongi/awesome-gaussian-splatting
   project_url: ''
-  stars: 0
+  stars: 2
   summary: Unlike existing approaches that perform these tasks using 2D inpainting diffusion models or geometric-only
     3D completion models, we propose a fully 3D scene…
-  tier: watchlist
+  tier: core
   added_date: '2026-12-14'
   source: monitor
   archived: false
@@ -3503,12 +3503,12 @@ papers:
   - Deformable
   - Surface-Mesh
   paper_url: https://arxiv.org/abs/2611.40152
-  code_url: ''
+  code_url: https://github.com/Vincentqyw/cv-arxiv-daily
   project_url: ''
-  stars: 0
+  stars: 1525
   summary: 2D Gaussian Splatting (2DGS) builds on 3DGS with planar Gaussian primitives that improve surface reconstruction
     and geometric fidelity.
-  tier: watchlist
+  tier: core
   added_date: '2026-12-14'
   source: monitor
   archived: false
@@ -3558,12 +3558,12 @@ papers:
   tags:
   - Compression
   paper_url: https://arxiv.org/abs/2611.02767
-  code_url: ''
+  code_url: https://github.com/MediaX-SJTU/GaussFlaw
   project_url: ''
-  stars: 0
+  stars: 2
   summary: To address this limitation, we introduce GaussFlaw-80K, the first large-scale dataset for fine-grained
     perceptual diagnosis in 3DGS.
-  tier: watchlist
+  tier: core
   added_date: '2026-12-14'
   source: monitor
   archived: false
@@ -3594,12 +3594,12 @@ papers:
   category: capture_sensors
   tags: []
   paper_url: https://arxiv.org/abs/2610.30468
-  code_url: ''
+  code_url: https://github.com/Vincentqyw/cv-arxiv-daily
   project_url: ''
-  stars: 0
+  stars: 1525
   summary: We introduce SplatLab, an autonomous scientific discovery system for 3D Gaussian Splatting (3DGS) that
     integrates literature understanding, hypothesis generation…
-  tier: watchlist
+  tier: core
   added_date: '2026-12-14'
   source: monitor
   archived: false
@@ -3631,12 +3631,268 @@ papers:
   category: sparse_view
   tags: []
   paper_url: https://arxiv.org/abs/2610.25887
+  code_url: https://github.com/mango-jeongi/awesome-gaussian-splatting
+  project_url: ''
+  stars: 2
+  summary: We introduce a new perspective that reframes sparse-view 3DGS from a few-shot learning viewpoint, treating
+    each Gaussian primitive as a neuron and leveraging deep…
+  tier: core
+  added_date: '2026-12-14'
+  source: monitor
+  archived: false
+- id: '2612.20084'
+  short_name: IndoorUAV-v2
+  title: 'IndoorUAV-v2: Benchmarking Indoor Vision-Language UAV Navigation at Larger Scale and Higher Fidelity'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: navigation
+  tags:
+  - VLA
+  - Surface-Mesh
+  paper_url: https://arxiv.org/abs/2612.20084
+  code_url: https://github.com/RealMaker001/Jun-paper-tracker
+  project_url: ''
+  stars: 0
+  summary: This paper introduces IndoorUAV-v2, a large-scale benchmark that combines diverse realistic indoor environments
+    with physics-based flight simulation.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.19636'
+  short_name: LapDiGS
+  title: 'LapDiGS: Real-Time Anatomy-Consistent Laparoscopic Simulation via Video Diffusion and Relightable Gaussian
+    Splatting'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: large_scale_realtime
+  tags:
+  - Sim-to-Real
+  - Deformable
+  - Surface-Mesh
+  paper_url: https://arxiv.org/abs/2612.19636
+  code_url: https://github.com/ZhuYingJessica/cv-daily
+  project_url: ''
+  stars: 51
+  summary: We propose a sim-to-real framework that uses video diffusion for appearance initialization and Gaussian
+    Splatting for real-time laparoscopic rendering.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.18550'
+  short_name: EmbodiChain
+  title: 'EmbodiChain: Generative Simulation and Model Learning for Physical AI'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: multisensor_slam
+  tags:
+  - Sim-to-Real
+  - Deformable
+  - Surface-Mesh
+  paper_url: https://arxiv.org/abs/2612.18550
+  code_url: https://github.com/DexForce/EmbodiChain
+  project_url: ''
+  stars: 250
+  summary: We present EmbodiChain, a unified platform that connects Generative Simulation with neural policy and
+    dynamics model learning.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.13812'
+  short_name: C-WARP
+  title: 'C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic
+    Robots'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: visual_slam
+  tags: []
+  paper_url: https://arxiv.org/abs/2612.13812
+  code_url: https://github.com/cakerdsp/geometry-vision-daily
+  project_url: ''
+  stars: 2
+  summary: We present C-WARP (Confidence-Aware World-Action-Reward Prediction), a long-range visual servoing method
+    that decides when to pursue an estimated goal pose, when…
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.11498'
+  short_name: Humanoid World
+  title: 'Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: multisensor_slam
+  tags:
+  - Sim-to-Real
+  - VLA
+  - LiDAR
+  paper_url: https://arxiv.org/abs/2612.11498
+  code_url: https://github.com/BaiShuanghao/my_arXiv_daily
+  project_url: ''
+  stars: 225
+  summary: To address these challenges, we propose Humanoid World, a comprehensive sim-to-real benchmark for whole-body
+    loco-manipulation and dexterous manipulation.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.10940'
+  short_name: OneExo
+  title: 'OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: manipulation
+  tags:
+  - Sim-to-Real
+  - VLA
+  paper_url: https://arxiv.org/abs/2612.10940
+  code_url: https://github.com/BaiShuanghao/my_arXiv_daily
+  project_url: ''
+  stars: 225
+  summary: This paper proposes OneExo, a real-to-sim-to-real framework that enables scalable humanoid whole-body
+    trajectory synthesis and body-anchored exocentric…
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.08790'
+  short_name: PhotoKoopman-ODE
+  title: 'PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: vla_world_models
+  tags: []
+  paper_url: https://arxiv.org/abs/2612.08790
+  code_url: https://github.com/wangqiannudt/nerf-arxiv-daily
+  project_url: ''
+  stars: 212
+  summary: We present PhotoKoopman-ODE, a dual-scale 3D Gaussian world model that separates scene-wide smooth motion
+    from localized deformation.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.06921'
+  short_name: EventGS-SLAM
+  title: 'EventGS-SLAM: Event-Guided RGB-D Gaussian Splatting SLAM under Motion Blur and Low Illumination'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: capture_motion_blur
+  tags:
+  - Event-Camera
+  paper_url: https://arxiv.org/abs/2612.06921
+  code_url: https://github.com/doublepoints/cv-arxiv-daily
+  project_url: ''
+  stars: 0
+  summary: We present EventGS-SLAM, an event-guided RGB-D Gaussian SLAM system coupling luminance reconstruction,
+    learned tracking, and multi-submap optimization.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.06255'
+  short_name: Cluster-Robust Information Fusion for
+  title: Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: visual_slam
+  tags: []
+  paper_url: https://arxiv.org/abs/2612.06255
+  code_url: https://github.com/Vincentqyw/cv-arxiv-daily
+  project_url: ''
+  stars: 1525
+  summary: We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization
+    over robust G-ICP residuals, a map-to-frame photometric…
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.04822'
+  short_name: UA-WMP
+  title: 'UA-WMP: Uncertainty-Aware World Models toward Robust Perceptive Legged Locomotion over Challenging Terrains'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: vla_world_models
+  tags:
+  - Compression
+  paper_url: https://arxiv.org/abs/2612.04822
+  code_url: https://github.com/amani-td/World-models
+  project_url: ''
+  stars: 2
+  summary: In this work, we propose Uncertainty-Aware World Model-based Perception (UA-WMP), which incorporates
+    perceptual reliability into world-model representation and…
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.03734'
+  short_name: Splagent
+  title: 'Splagent: 3DGS-Guided Agentic Discovery and Reconstruction of Compositional Indoor Scenes'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: tooling_benchmarks
+  tags:
+  - Surface-Mesh
+  paper_url: https://arxiv.org/abs/2612.03734
+  code_url: https://github.com/XuqianRen/Splagent
+  project_url: ''
+  stars: 19
+  summary: We present Splagent, an agentic framework that uses a shared 3D Gaussian Splatting (3DGS) scene to reconstruct
+    indoor environments as collections of compositional…
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.03496'
+  short_name: EPGS-World
+  title: 'EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic
+    Environments'
+  year: 2026
+  venue: arXiv 2026
+  venue_tier: 0
+  category: multisensor_slam
+  tags:
+  - Sim-to-Real
+  - Deformable
+  paper_url: https://arxiv.org/abs/2612.03496
+  code_url: https://github.com/rajathgadagkar/conjectures
+  project_url: ''
+  stars: 1
+  summary: We present EPGS-World, a framework for real-time simulation of robot interaction with elastoplastic Gaussian
+    environments.
+  tier: watchlist
+  added_date: '2026-12-16'
+  source: monitor
+  archived: false
+- id: '2612.21270'
+  short_name: SensitiveSplat
+  title: 'SensitiveSplat: Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self Distillation'
+  year: 2026
+  venue: 'Accepted to AAAI 2027. Project page: https://bad'
+  venue_tier: 1
+  category: pose_free_feedforward
+  tags:
+  - Compression
+  paper_url: https://arxiv.org/abs/2612.21270
   code_url: ''
   project_url: ''
   stars: 0
-  summary: We introduce a new perspective that reframes sparse-view 3DGS from a few-shot learning viewpoint, treating
-    each Gaussian primitive as a neuron and leveraging deep…
-  tier: watchlist
-  added_date: '2026-12-14'
+  summary: We introduce SensitiveSplat, a controllable feed-forward 3D Gaussian framework that enables continuous
+    adjustment of the primitive budget without per-scene…
+  tier: core
+  added_date: '2026-12-16'
   source: monitor
   archived: false
